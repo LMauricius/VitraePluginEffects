@@ -7,12 +7,12 @@
 #include "Vitrae/Assets/FrameStore.hpp"
 #include "Vitrae/Assets/Material.hpp"
 #include "Vitrae/Assets/Shapes/Mesh.hpp"
-#include "Vitrae/Params/Standard.hpp"
-#include "Vitrae/Pipelines/Compositing/ClearRender.hpp"
-#include "Vitrae/Pipelines/Compositing/SceneRender.hpp"
-#include "Vitrae/Pipelines/Shading/Snippet.hpp"
 #include "Vitrae/Collections/ComponentRoot.hpp"
-#include "Vitrae/Collections/MethodCollection.hpp"
+#include "Vitrae/Collections/TheoryCollection.hpp"
+#include "Vitrae/Params/Standard.hpp"
+#include "Vitrae/Workgraph/Compositing/ClearRender.hpp"
+#include "Vitrae/Workgraph/Compositing/SceneRender.hpp"
+#include "Vitrae/Workgraph/Shading/Snippet.hpp"
 
 #include "dynasma/standalone.hpp"
 
@@ -22,13 +22,13 @@ namespace VitraePluginEffects
     {
         using namespace Vitrae;
 
-        MethodCollection &methodCollection = root.getComponent<MethodCollection>();
+        TheoryCollection &theoryCollection = root.getComponent<TheoryCollection>();
 
         /*
         VERTEX SHADING
         */
 
-        methodCollection.registerShaderTask(
+        theoryCollection.registerShaderMethod(
             root.getComponent<ShaderSnippetKeeper>().new_asset({ShaderSnippet::StringParams{
                 .inputSpecs =
                     {
@@ -52,7 +52,7 @@ namespace VitraePluginEffects
         FRAGMENT/GENERIC SHADING
         */
 
-        methodCollection.registerShaderTask(
+        theoryCollection.registerShaderMethod(
             root.getComponent<ShaderSnippetKeeper>().new_asset({ShaderSnippet::StringParams{
                 .inputSpecs =
                     {
@@ -74,6 +74,6 @@ namespace VitraePluginEffects
                 )glsl",
             }}),
             ShaderStageFlag::Fragment | ShaderStageFlag::Compute);
-        methodCollection.registerPropertyOption("normal_fragment", "normal_worldPixelMapped");
+        theoryCollection.registerPropertyOption("normal_fragment", "normal_worldPixelMapped");
     }
 }
